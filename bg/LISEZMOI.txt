@@ -1,2 +1,2 @@
 Images de fond : bg/<nom>.jpg, vertical 1080x1920.
-Noms : start, qui, marque-1 à marque-6, etab-1 à etab-4.
+Noms : start, qui, marque-1 à marque-6, etab-1 à etab-4, etab-qr.

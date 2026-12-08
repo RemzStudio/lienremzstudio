@@ -225,6 +225,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .seats i{display:grid;place-items:center;height:80%;aspect-ratio:1;border-radius:22px;background:rgba(0,0,0,.35);border:3px solid #fff;font-style:normal;font-weight:900;font-size:28px;transform:translateY(20px);opacity:0;transition:all .4s cubic-bezier(.3,1.6,.5,1)}
 .seats i:nth-child(2){transition-delay:.15s}.seats i:nth-child(3){transition-delay:.3s}
 .on .seats i{transform:none;opacity:1}
+.qrs{position:relative;display:flex;gap:10px;align-items:center;height:100%}
+.qrs i{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;width:54px;aspect-ratio:1;background:#fff;border-radius:8px;transform:rotate(calc((var(--k) - 2.5)*5deg)) scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1) calc(.2s + var(--k)*.1s);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.qrs b{background:#000;border-radius:1px}
+.on .qrs i{transform:rotate(calc((var(--k) - 2.5)*5deg)) scale(1)}
+.qrs .x30{position:absolute;right:0;top:-6px;font-size:30px;font-weight:900;color:var(--lime);text-shadow:0 2px 12px rgba(0,0,0,.5)}
 /* photo qui-suis-je */
 .me{position:relative;height:100%;aspect-ratio:1}
 .me img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #fff}
@@ -403,12 +408,17 @@ const PATHS={
    <span class="kicker rv">La garantie</span>
    <h2 class="big rv">Pas 1 000 au<br>90<sup style="font-size:.5em">e</sup> jour&nbsp;?<br><span class="hl">Je continue.</span></h2>
    <p class="sub rv">Gratuitement, jusqu'à 2 mois de plus, tant que tu m'as envoyé les rushs prévus.</p>`},
+  {img:'etab-qr',gate:'like',cap:'Offre du moment pour les établissements.',bg:['#d4ff3a','#ff2d55'],html:`
+   <div class="vis rv" style="height:min(20vh,150px)"><div class="qrs">${Array.from({length:6},(_,k)=>`<i style="--k:${k}">${Array.from({length:25},(_,j)=>`<b style="opacity:${[0,1,2,3,4,5,9,10,14,15,19,20,21,22,23,24,6,12,18,8,16].includes(j)||((j*7+k)%3===0)?1:0}"></b>`).join('')}</i>`).join('')}<span class="x30">×30</span></div></div>
+   <span class="kicker rv"><span class="dot" style="background:var(--lime)"></span>Offre du moment</span>
+   <h2 class="big rv"><span class="hl">30 QR codes</span><br>à coller, offerts.</h2>
+   <p class="sub rv">Quand tu rejoins le programme, je t'envoie 30 autocollants QR code qui mènent droit à ton TikTok. Tables, vitrine, comptoir, addition : chaque client devient un abonné potentiel.</p>`},
   {img:'etab-4',gate:null,cap:'Je monte tout moi-même. D\'où la limite.',bg:['#ff2d55','#2b0a3d'],html:`
    <div class="vis rv" style="height:min(16vh,120px)"><div class="seats"><i>1</i><i>2</i><i>3</i></div></div>
    <span class="kicker rv"><span class="dot"></span>Places limitées</span>
    <h2 class="big md rv"><span class="pk">3</span> établissements à la fois.<br>Pas un de plus.</h2>
    <a class="cta rv" data-cal="fin" href="#">Vérifier s'il reste une place</a>
-   <p class="cta-sub rv">Diagnostic gratuit de 20 min en visio</p>`}
+   <p class="cta-sub rv">Diagnostic gratuit de 20 min en visio · 30 QR codes offerts si tu rejoins le programme</p>`}
  ]
 };
 
