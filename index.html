@@ -198,8 +198,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .fmts{display:flex!important;gap:4px;align-items:flex-end}
 .fmts i{display:block;border-radius:3px;background:var(--lime)}
 .arr{font-size:22px;animation:nudge 1s ease-in-out infinite}
-/* mur de 8 pubs */
-.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:100%;max-width:240px}
+/* mur de 10 pubs */
+.wall{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;height:100%;max-width:290px}
 .wall i{position:relative;border-radius:8px;background:linear-gradient(160deg,var(--cyan),#3a0ca3);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1) calc(.25s + var(--k)*.09s)}
 .wall i::after{content:"";position:absolute;inset:4px 4px auto auto;width:9px;height:9px;border-radius:2px;background:rgba(255,255,255,.7)}
 .wall b{position:absolute;left:6px;bottom:4px;font-size:12px;font-weight:900;color:#000}
@@ -317,7 +317,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
       <div class="psec">
         <h4>Ce que je fais pour toi</h4>
         <div class="does">
-          <div class="do m"><b>Marques e-commerce</b><span>8 pubs vidéo par mois à partir de tes rushs ou de ton produit, en 3 formats.</span></div>
+          <div class="do m"><b>Marques e-commerce</b><span>Au moins 10 pubs vidéo par mois à partir de tes rushs ou de ton produit, en 3 formats.</span></div>
           <div class="do r"><b>Établissements</b><span>Les 1 000 du Quartier : tes 1 000 premiers abonnés locaux en 90 jours.</span></div>
         </div>
       </div>
@@ -402,10 +402,10 @@ const PATHS={
    </div>`},
   VID('marque-systeme','Comment on travaille ensemble.'),
   {img:'marque-4',gate:'like',cap:'Pensées pour Meta et TikTok.',bg:['#3a0ca3','#25f4ee'],html:`
-   <div class="vis rv"><div class="wall">${Array.from({length:8},(_,k)=>`<i style="--k:${k}"><b>${k+1}</b></i>`).join('')}</div></div>
+   <div class="vis rv"><div class="wall">${Array.from({length:10},(_,k)=>`<i style="--k:${k}"><b>${k+1}${k===9?'+':''}</b></i>`).join('')}</div></div>
    <span class="kicker rv">Chaque mois</span>
-   <h2 class="big rv"><span class="cy">8</span> nouvelles pubs.<br>3 formats chacune.</h2>
-   <p class="sub rv">Tu testes, tu gardes ce qui convertit, on recommence.</p>`},
+   <h2 class="big rv">Au moins <span class="cy">10</span> nouvelles pubs.</h2>
+   <p class="sub rv">La plupart des marques tournent avec 3 ou 4 créas. Toi, tu testes en continu, en 3 formats, et tu gardes ce qui convertit.</p>`},
   {img:'marque-5',gate:'like',cap:'Mon intérêt, c\'est que tu vendes.',bg:['#0aa6a0','#d4ff3a'],html:`
    <div class="vis rv"><svg viewBox="0 0 300 170">
      <path d="M0 160 C80 155 140 130 190 90 S260 30 290 10" class="draw" pathLength="1" stroke="#d4ff3a"/>
