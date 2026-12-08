@@ -275,10 +275,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
     <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>Glisse vers le haut</div>
 
-    <div class="cap" id="cap"><b>@remzstudio</b><p id="capTxt"></p><div class="snd"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V5l12-2v13" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><em id="snd"></em></div></div>
+    <div class="cap" id="cap"><b>@remcomzz</b><p id="capTxt"></p><div class="snd"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V5l12-2v13" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><em id="snd"></em></div></div>
 
     <aside class="rail">
-      <div class="av">R</div>
+      <a class="av" href="https://www.tiktok.com/@remcomzz" target="_blank" rel="noopener" aria-label="Voir le compte TikTok">R</a>
       <button class="act-btn" id="like" aria-label="J'aime"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.8 1.2 5.2 3 1.4-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>J'aime</button>
       <button class="act-btn" id="faq" aria-label="Questions"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.5 1.3 4.8 3.4 6.4L4.6 21.5l4.2-2.1c1 .3 2.1.4 3.2.4 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/><circle cx="8" cy="11.5" r="1.3" fill="#000"/><circle cx="12" cy="11.5" r="1.3" fill="#000"/><circle cx="16" cy="11.5" r="1.3" fill="#000"/></svg>Questions</button>
       <a class="act-btn book" id="book" data-cal="rail" href="#" target="_blank" rel="noopener" aria-label="Réserver"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#ff2d55"/><rect x="7" y="2.5" width="2.4" height="5" rx="1.2" fill="#fff"/><rect x="14.6" y="2.5" width="2.4" height="5" rx="1.2" fill="#fff"/><path d="M8 15.2l2.6 2.4L16 12.6" stroke="#000" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Réserver</a>
@@ -319,7 +319,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     ['C\'est quoi un « vrai » abonné&nbsp;?','Une personne réelle, surtout de ta ville. On le vérifie chaque mois dans les statistiques TikTok de ton compte.'],
     ['Il y a un engagement&nbsp;?','Les programmes durent 3 mois, le temps que les résultats arrivent. Le diagnostic, lui, n\'engage à rien.']
   ];
-  $('#qs').innerHTML=QS.map(([q,a])=>`<div class="q"><div class="pp">?</div><div><b>Question fréquente</b><p>${q}</p></div></div><div class="q ans"><div class="pp me">R</div><div><b>@remzstudio</b><p>${a}</p></div></div>`).join('');
+  $('#qs').innerHTML=QS.map(([q,a])=>`<div class="q"><div class="pp">?</div><div><b>Question fréquente</b><p>${q}</p></div></div><div class="q ans"><div class="pp me">R</div><div><b>@remcomzz</b><p>${a}</p></div></div>`).join('');
 
   // Points de progression
   $('#dock').innerHTML=slides.map(()=>'<span class="pip"></span>').join('');
