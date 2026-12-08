@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Remz Studio · Le programme</title>
-<meta name="claude:search" content="Page de lien en bio en forme de fil vertical plein écran : on fait défiler des écrans comme des vidéos courtes, avec des boutons d'action sur le côté pour aimer, lire les questions, réserver un appel ou partager. Présente les offres d'un studio vidéo pour marques e-commerce et pour restaurants et bars, sans prix.">
+<meta name="claude:search" content="Page de lien en bio en forme de fil vertical plein écran et interactif : on choisit d'abord entre marque e-commerce et établissement, puis on aime chaque écran pour débloquer le suivant, et on touche la photo de profil pour ouvrir une page profil avec histoire, statistiques et avis. Présente les offres d'un studio vidéo, sans prix.">
 <meta name="description" content="Remz Studio : des vidéos qui font vendre. Pubs pour marques e-commerce et programme Les 1 000 du Quartier pour restaurants et bars. Diagnostic gratuit de 20 min.">
 <meta property="og:title" content="Remz Studio · Le programme">
-<meta property="og:description" content="Scrolle. Tout est là. Diagnostic gratuit de 20 minutes.">
+<meta property="og:description" content="Marque ou établissement ? Choisis ton fil. Diagnostic gratuit de 20 minutes.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff2d55'/><text x='50' y='68' font-size='58' text-anchor='middle' font-family='Arial' font-weight='900' fill='white'>R</text></svg>">
@@ -15,122 +15,153 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#ff2d55;--cyan:#25f4ee;--lime:#d4ff3a;--ink:#fff;--dim:rgba(255,255,255,.72)}
+:root{--pink:#ff2d55;--cyan:#25f4ee;--lime:#d4ff3a;--ink:#fff;--dim:rgba(255,255,255,.74);--ui:.38}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:var(--ink);font-family:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
 
-/* Cadre : plein écran sur mobile, format téléphone sur ordinateur */
 .stage{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(60% 60% at 30% 20%,#2a0a16,transparent),radial-gradient(60% 60% at 80% 90%,#05282a,transparent),#000}
 .phone{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
 @media(min-width:700px){.phone{width:min(430px,calc((100dvh - 48px)*9/16));height:calc(100dvh - 48px);border-radius:34px;box-shadow:0 0 0 10px #111,0 0 0 11px #2a2a2a,0 40px 120px rgba(0,0,0,.8)}}
 .side-note{display:none}
 @media(min-width:1000px){.side-note{display:block;position:fixed;left:max(4vw,24px);top:50%;transform:translateY(-50%);max-width:300px;color:var(--dim);font-size:15px;line-height:1.5}.side-note b{display:block;color:#fff;font-size:34px;line-height:1.05;font-weight:900;margin-bottom:12px}}
 
-/* Fil vertical */
 .feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
 .feed::-webkit-scrollbar{display:none}
-.slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:90px 84px 150px 22px}
-
-/* Fonds animés, un par écran */
-.bg{position:absolute;inset:-20%;z-index:0;filter:saturate(1.15)}
-.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;animation:float 14s ease-in-out infinite alternate}
+.slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:84px 74px 140px 24px}
+.bg{position:absolute;inset:-20%;z-index:0}
+.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.7;animation:float 14s ease-in-out infinite alternate}
 @keyframes float{to{transform:translate(12%,-10%) scale(1.25)}}
+.slide::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 70%)}
 .slide>*:not(.bg){position:relative;z-index:1}
-.grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='.9'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>")}
 
-/* Typo */
-.kicker{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);margin-bottom:18px}
-.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(255,45,85,.25);animation:pulse 1.4s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,45,85,0)}}
-.big{font-size:clamp(38px,11.5vw,54px);line-height:.98;font-weight:900;letter-spacing:-.03em;text-wrap:balance}
-.big .hl{color:var(--lime)}
-.big .pk{color:var(--pink)}
-.big .cy{color:var(--cyan)}
-.sub{margin-top:16px;font-size:18px;line-height:1.4;color:var(--dim);font-weight:500;max-width:330px}
+.kicker{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.35);margin-bottom:18px}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.big{font-size:clamp(38px,11.5vw,54px);line-height:.98;font-weight:900;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.big.md{font-size:clamp(30px,9vw,42px)}
+.hl{color:var(--lime)}.pk{color:var(--pink)}.cy{color:var(--cyan)}
+.sub{margin-top:16px;font-size:19px;line-height:1.42;color:#fff;font-weight:500;max-width:340px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .stack{display:grid;gap:10px;margin-top:22px}
-.chip{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);font-weight:700;font-size:16px}
-.chip span{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:15px;background:var(--lime);color:#000}
-.chip small{display:block;font-weight:500;color:var(--dim);font-size:14px}
-.counter{font-size:clamp(84px,27vw,128px);font-weight:900;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 30%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);font-weight:700;font-size:17px;width:100%}
+.chip span{flex:0 0 36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:15px;background:var(--lime);color:#000}
+.chip small{display:block;font-weight:500;color:var(--dim);font-size:14px;margin-top:2px}
+.counter{font-size:clamp(110px,36vw,170px);font-weight:900;letter-spacing:-.05em;line-height:.9;background:linear-gradient(180deg,#fff 30%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* Animations d'entrée quand l'écran devient actif */
+.pick{display:grid;gap:14px;margin-top:26px}
+.pick button{position:relative;display:block;padding:20px 48px 20px 18px;border-radius:20px;font-weight:900;font-size:22px;line-height:1.1;overflow:hidden;transition:transform .15s}
+.pick button:active{transform:scale(.97)}
+.pick button small{display:block;font-weight:500;font-size:15px;margin-top:6px;opacity:.85}
+.pick .m{background:var(--cyan);color:#000}
+.pick .r{background:var(--pink);color:#fff}
+.pick button::after{content:"→";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:26px}
+
 .rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .on .rv{opacity:1;transform:none}
 .on .rv:nth-child(2){transition-delay:.08s}.on .rv:nth-child(3){transition-delay:.16s}.on .rv:nth-child(4){transition-delay:.24s}.on .rv:nth-child(5){transition-delay:.32s}
 
-/* Légende en bas, comme sous une vidéo */
-.cap{position:absolute;left:16px;right:84px;bottom:calc(58px + env(safe-area-inset-bottom));z-index:2;font-size:15px;line-height:1.35}
-.cap b{font-weight:900;font-size:16px}
-.cap p{color:var(--dim);margin-top:4px}
-.cap .snd{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:#fff;overflow:hidden;white-space:nowrap}
-.cap .snd em{font-style:normal;display:inline-block;animation:marq 9s linear infinite}
-@keyframes marq{from{transform:translateX(30%)}to{transform:translateX(-100%)}}
-
-/* CTA en bas d'écran */
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;min-height:58px;padding:0 22px;border-radius:16px;font-weight:900;font-size:18px;background:var(--pink);color:#fff;box-shadow:0 10px 40px rgba(255,45,85,.45);animation:breathe 2.4s ease-in-out infinite}
+.cta{display:flex;align-items:center;justify-content:center;margin-top:24px;min-height:58px;padding:0 22px;border-radius:16px;font-weight:900;font-size:18px;text-align:center;background:var(--pink);color:#fff;box-shadow:0 10px 40px rgba(255,45,85,.45);animation:breathe 2.4s ease-in-out infinite}
 .cta.alt{background:var(--cyan);color:#000;box-shadow:0 10px 40px rgba(37,244,238,.35)}
 @keyframes breathe{50%{transform:scale(1.03)}}
 .cta-sub{margin-top:10px;font-size:14px;color:var(--dim)}
 
-/* Barre du haut */
-.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:22px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(rgba(0,0,0,.55),transparent);font-weight:700;font-size:17px}
-.top button{color:rgba(255,255,255,.6);position:relative;padding:4px 2px}
-.top button.act{color:#fff}
-.top button.act::after{content:"";position:absolute;left:25%;right:25%;bottom:-4px;height:3px;border-radius:2px;background:#fff}
-.brand{position:absolute;left:16px;top:calc(16px + env(safe-area-inset-top));display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--pink);font-weight:900;font-size:16px}
-
-/* Barre d'actions latérale */
-.rail{position:absolute;right:10px;bottom:calc(120px + env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;align-items:center;gap:18px}
-.rail .av{position:relative;width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,var(--pink),#7a1030);display:grid;place-items:center;font-weight:900;font-size:22px;margin-bottom:8px}
-.rail .av::after{content:"+";position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-size:17px;line-height:22px;text-align:center;border:2px solid #000}
-.act-btn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.act-btn svg{width:36px;height:36px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));transition:transform .2s}
+/* Interface autour : grisée et discrète */
+.ui{opacity:var(--ui);filter:grayscale(1);transition:opacity .3s,filter .3s}
+.cap{position:absolute;left:16px;right:84px;bottom:calc(56px + env(safe-area-inset-bottom));z-index:2;font-size:14px;line-height:1.35;pointer-events:none}
+.cap b{font-weight:900}
+.cap p{margin-top:3px}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:22px;padding:calc(16px + env(safe-area-inset-top)) 16px 10px;font-weight:700;font-size:16px}
+.top button{position:relative;padding:4px 2px;opacity:.6}
+.top button.act{opacity:1}
+.top button.act::after{content:"";position:absolute;left:25%;right:25%;bottom:-4px;height:2px;background:#fff}
+.rail{position:absolute;right:8px;bottom:calc(112px + env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;align-items:center;gap:16px}
+.av{position:relative;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,var(--pink),#7a1030) center/cover;display:grid;place-items:center;font-weight:900;font-size:21px;margin-bottom:6px}
+.av::after{content:"+";position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-size:15px;line-height:20px;text-align:center;border:2px solid #000}
+.act-btn{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700}
+.act-btn svg{width:34px;height:34px;transition:transform .2s}
 .act-btn:active svg{transform:scale(.85)}
 .act-btn.liked svg path{fill:var(--pink)}
+.liked{opacity:1!important;filter:none!important}
 .act-btn.liked svg{animation:pop .4s}
 @keyframes pop{40%{transform:scale(1.35)}}
-.act-btn.book svg{animation:nudge 2.6s ease-in-out infinite}
-@keyframes nudge{0%,80%,100%{transform:none}85%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}}
-.disc{width:46px;height:46px;border-radius:50%;background:conic-gradient(#222,#555,#222,#555,#222);display:grid;place-items:center;animation:spin 5s linear infinite;border:7px solid #1a1a1a}
-.disc::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--pink)}
-@keyframes spin{to{transform:rotate(360deg)}}
 
-/* Barre de progression façon lecture */
-.prog{position:absolute;left:0;right:0;bottom:calc(44px + env(safe-area-inset-bottom));z-index:5;height:3px;background:rgba(255,255,255,.18)}
-.prog i{display:block;height:100%;width:0;background:#fff}
-.prog i.run{animation:fill 7s linear forwards}
-@keyframes fill{to{width:100%}}
-.dock{position:absolute;left:0;right:0;bottom:0;z-index:5;height:calc(44px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;gap:6px;background:#000;font-size:13px;color:var(--dim)}
-.dock .pip{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.3);transition:all .3s}
-.dock .pip.on{width:18px;background:#fff}
+/* L'élément à toucher sort de l'ombre */
+.focus{opacity:1!important;filter:none!important}
+.focus.act-btn svg{animation:beat 1.1s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(255,45,85,.8))}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.focus.av{animation:ring 1.4s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,45,85,.8)}70%{box-shadow:0 0 0 16px rgba(255,45,85,0)}100%{box-shadow:0 0 0 0 rgba(255,45,85,0)}}
 
-/* Indice de défilement */
-.hint{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--dim);animation:up 1.6s ease-in-out infinite;transition:opacity .3s}
-.hint svg{width:26px;height:26px}
-@keyframes up{50%{transform:translate(-50%,-10px)}}
+.gate{position:absolute;left:24px;right:84px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.55);font-weight:700;font-size:15px;opacity:0;transform:translateY(10px);transition:all .35s;pointer-events:none}
+.gate.show{opacity:1;transform:none}
+.gate .arrow{margin-left:auto;font-size:20px;animation:nudge 1s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.gate.up{opacity:.55}
+.gate.up .arrow{animation:none}
 
-/* Cœurs du double tap */
-.burst{position:absolute;z-index:6;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;animation:burst .8s forwards}
+.prog{position:absolute;left:0;right:0;bottom:calc(42px + env(safe-area-inset-bottom));z-index:5;height:2px;background:rgba(255,255,255,.15)}
+.prog i{display:block;height:100%;width:0;background:#fff;transition:width .4s}
+.dock{position:absolute;left:0;right:0;bottom:0;z-index:5;height:calc(42px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;gap:6px;background:#000}
+.pip{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.3);transition:all .3s}
+.pip.on{width:18px;background:#fff}
+.pip.lock{background:rgba(255,255,255,.12)}
+
+.burst{position:absolute;z-index:6;width:120px;height:120px;margin:-60px 0 0 -60px;pointer-events:none;animation:burst .8s forwards}
 @keyframes burst{0%{transform:scale(.3) rotate(-15deg);opacity:0}25%{transform:scale(1.15) rotate(-8deg);opacity:1}100%{transform:scale(1) translateY(-90px);opacity:0}}
 
-/* Panneau de questions */
-.sheet-bg{position:absolute;inset:0;z-index:8;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.shade{position:absolute;inset:0;z-index:8;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:9;max-height:72%;overflow-y:auto;background:#121214;border-radius:20px 20px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.open .sheet-bg{opacity:1;pointer-events:auto}
-.open .sheet{transform:none}
-.sheet .grab{width:40px;height:4px;border-radius:2px;background:#444;margin:0 auto 12px}
+.faq-open .shade{opacity:1;pointer-events:auto}
+.faq-open .sheet{transform:none}
+.grab{width:40px;height:4px;border-radius:2px;background:#444;margin:0 auto 12px}
 .sheet h3{text-align:center;font-size:15px;margin-bottom:8px}
 .q{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #222}
-.q .pp{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:#2a2a2e}
-.q .pp.me{background:var(--pink)}
-.q b{font-size:13px;color:#9a9aa2;font-weight:700}
+.pp{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:#2a2a2e}
+.pp.me{background:var(--pink)}
+.q b{font-size:13px;color:#9a9aa2}
 .q p{font-size:15px;line-height:1.4;margin-top:2px}
 .q.ans{padding-left:46px;border-bottom:0;padding-top:0}
 .sheet .cta{animation:none;margin-top:16px}
 
-.toast{position:absolute;left:50%;top:44%;z-index:10;transform:translate(-50%,-50%) scale(.9);padding:12px 18px;border-radius:12px;background:rgba(30,30,34,.95);font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:all .2s}
+/* Profil */
+.profile{position:absolute;inset:0;z-index:12;background:#0c0c0e;overflow-y:auto;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.pro-open .profile{transform:none}
+.pbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:center;height:calc(52px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:#0c0c0e;font-weight:900;font-size:16px;border-bottom:1px solid #1d1d21}
+.pbar button{position:absolute;left:8px;bottom:6px;width:40px;height:40px;display:grid;place-items:center;font-size:30px;line-height:1}
+.phead{display:flex;flex-direction:column;align-items:center;padding:22px 20px 4px;text-align:center}
+.pav{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#7a1030) center/cover;display:grid;place-items:center;font-weight:900;font-size:40px}
+.pname{margin-top:10px;font-weight:900;font-size:19px}
+.phandle{color:#9a9aa2;font-size:14px;margin-top:2px}
+.stats{display:flex;justify-content:center;gap:28px;margin:18px 0 14px}
+.stats div{text-align:center;min-width:64px}
+.stats b{display:block;font-size:19px;font-weight:900}
+.stats span{font-size:13px;color:#9a9aa2}
+.pbtns{display:flex;gap:8px;justify-content:center;width:100%}
+.pbtns a{flex:1;max-width:170px;display:grid;place-items:center;height:44px;border-radius:8px;font-weight:700;font-size:15px;background:#26262b}
+.pbtns a.main{background:var(--pink)}
+.pbio{margin:14px auto 0;max-width:330px;font-size:15px;line-height:1.45;color:#e6e6ea}
+.ptabs{display:flex;margin-top:18px;border-bottom:1px solid #1d1d21;position:sticky;top:calc(52px + env(safe-area-inset-top));background:#0c0c0e;z-index:1}
+.ptabs button{flex:1;height:46px;font-weight:700;font-size:15px;color:#8a8a92;position:relative;text-align:center}
+.ptabs button.act{color:#fff}
+.ptabs button.act::after{content:"";position:absolute;left:30%;right:30%;bottom:0;height:2px;background:#fff}
+.pane{display:none;padding:2px}
+.pane.act{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;text-align:left}
+.tile b{font-size:14px;line-height:1.1;font-weight:900}
+.tile small{font-size:11px;opacity:.85;margin-top:3px;line-height:1.25}
+.tile .n{position:absolute;top:6px;left:8px;font-size:11px;font-weight:700;opacity:.8}
+.story{padding:16px 18px;font-size:15px;line-height:1.55;color:#e6e6ea;display:grid;gap:12px}
+.story h4{font-size:17px;font-weight:900;color:#fff}
+.reviews{display:grid;gap:10px;padding:12px}
+.rev{padding:14px;border-radius:14px;background:#17171b}
+.rev .who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rev .who b{font-size:14px}
+.rev .who span{font-size:12px;color:#9a9aa2;display:block}
+.rev p{font-size:15px;line-height:1.45}
+
+.toast{position:absolute;left:50%;top:44%;z-index:20;transform:translate(-50%,-50%) scale(.9);padding:12px 18px;border-radius:12px;background:rgba(30,30,34,.95);font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:all .2s}
 .toast.show{opacity:1;transform:translate(-50%,-50%)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -138,158 +169,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </head>
 <body>
 <div class="stage">
-  <div class="side-note"><b>Remz Studio</b>Cette page se regarde comme un fil vidéo. Fais défiler avec la molette ou les flèches du clavier.</div>
+  <div class="side-note"><b>Remz Studio</b>Cette page se regarde comme un fil vidéo. Molette ou flèches du clavier pour défiler, espace pour aimer.</div>
 
   <div class="phone" id="phone">
-    <div class="top">
-      <span class="brand">R</span>
-      <button data-go="marques" id="tabM">Marques</button>
-      <button data-go="restos" id="tabR">Restos</button>
+    <div class="top ui" id="top">
+      <button data-path="marques" id="tabM">Marques</button>
+      <button data-path="restos" id="tabR">Établissements</button>
     </div>
 
-    <main class="feed" id="feed">
+    <main class="feed" id="feed"></main>
 
-      <!-- 1. Accroche -->
-      <section class="slide" data-sec="intro" data-cap="Bienvenue dans le programme. Scrolle, tout est là." data-snd="Remz Studio · son original">
-        <div class="bg"><i style="width:70%;height:50%;left:-10%;top:10%;background:#ff2d55"></i><i style="width:60%;height:50%;right:-10%;bottom:10%;background:#5b2bff;animation-delay:-5s"></i></div>
-        <div class="grain"></div>
-        <span class="kicker rv"><span class="dot"></span>Le programme Remz Studio</span>
-        <h1 class="big rv">Tu scrolles.<br>Tes clients <span class="hl">aussi.</span></h1>
-        <p class="sub rv">Je fais les vidéos qui les arrêtent. Et qui les font acheter.</p>
-      </section>
+    <div class="gate" id="gate"><span id="gateTxt"></span><span class="arrow">→</span></div>
 
-      <!-- 2. Preuve -->
-      <section class="slide" data-sec="intro" data-cap="J'ai fait grandir mon propre compte avant de m'occuper des vôtres." data-snd="Remz Studio · la preuve">
-        <div class="bg"><i style="width:80%;height:60%;left:10%;top:-10%;background:#0aa6a0"></i><i style="width:50%;height:40%;left:-10%;bottom:0;background:#14143a;animation-delay:-7s"></i></div>
-        <div class="grain"></div>
-        <span class="kicker rv">Avant de parler de toi</span>
-        <div class="counter rv" id="count" data-to="60000">0</div>
-        <h2 class="big rv" style="font-size:clamp(30px,9vw,42px)">abonnés sur mon compte TikTok.</h2>
-        <p class="sub rv">Construits à partir de zéro, en apprenant ce qui fait rester, commenter et acheter.</p>
-      </section>
-
-      <!-- 3. Choix -->
-      <section class="slide" data-sec="intro" data-cap="Deux programmes. Choisis le tien." data-snd="Remz Studio · choisis ton fil">
-        <div class="bg"><i style="width:60%;height:50%;left:-10%;top:5%;background:#25f4ee;opacity:.5"></i><i style="width:60%;height:50%;right:-15%;bottom:5%;background:#ff2d55;animation-delay:-4s"></i></div>
-        <div class="grain"></div>
-        <h2 class="big rv">Tu es plutôt…</h2>
-        <div class="stack">
-          <button class="chip rv" data-go="marques" style="text-align:left"><span style="background:var(--cyan)">🛒</span><div>Une marque e-commerce<small>Des pubs qui vendent, chaque mois</small></div></button>
-          <button class="chip rv" data-go="restos" style="text-align:left"><span style="background:var(--pink);color:#fff">🍽</span><div>Un restaurant ou un bar<small>Des clients du quartier qui passent la porte</small></div></button>
-        </div>
-      </section>
-
-      <!-- MARQUES -->
-      <section class="slide" data-sec="marques" id="marques" data-cap="Le problème que toutes les marques connaissent." data-snd="Programme Marques · épisode 1">
-        <div class="bg"><i style="width:80%;height:60%;left:-20%;top:20%;background:#0b5f7a"></i><i style="width:50%;height:40%;right:-10%;top:-5%;background:#25f4ee;opacity:.45;animation-delay:-6s"></i></div>
-        <div class="grain"></div>
-        <span class="kicker rv" style="color:var(--cyan)">Marques e-commerce</span>
-        <h2 class="big rv">Ta pub marchait.<br>Puis elle <span class="cy">s'est usée.</span></h2>
-        <p class="sub rv">Même visuel, même accroche : l'audience a déjà vu. Il te faut du neuf, tous les mois, sans y passer tes soirées.</p>
-      </section>
-
-      <section class="slide" data-sec="marques" data-cap="Tu filmes avec ton téléphone. Je fais le reste." data-snd="Programme Marques · épisode 2">
-        <div class="bg"><i style="width:70%;height:50%;right:-10%;top:10%;background:#1d3cff;opacity:.7"></i><i style="width:60%;height:50%;left:-15%;bottom:5%;background:#0aa6a0;animation-delay:-3s"></i></div>
-        <div class="grain"></div>
-        <h2 class="big rv">Tu m'envoies <span class="cy">tes rushs.</span></h2>
-        <div class="stack">
-          <div class="chip rv"><span>1</span><div>Je trouve les angles<small>Accroches, idées, scripts</small></div></div>
-          <div class="chip rv"><span>2</span><div>Je monte, je fais la voix off<small>Rythme, sous-titres, musique</small></div></div>
-          <div class="chip rv"><span>3</span><div>Tu reçois des pubs prêtes<small>En plusieurs formats pour tester</small></div></div>
-        </div>
-      </section>
-
-      <section class="slide" data-sec="marques" data-cap="Des pubs pensées pour Meta et TikTok." data-snd="Programme Marques · épisode 3">
-        <div class="bg"><i style="width:80%;height:60%;left:0;top:0;background:#3a0ca3;opacity:.8"></i><i style="width:60%;height:50%;right:-10%;bottom:0;background:#25f4ee;opacity:.45;animation-delay:-8s"></i></div>
-        <div class="grain"></div>
-        <span class="kicker rv">Chaque mois</span>
-        <div class="counter rv" style="font-size:clamp(110px,36vw,170px)">8</div>
-        <h2 class="big rv" style="font-size:clamp(30px,9vw,42px)">nouvelles pubs.<br><span class="cy">3 formats</span> chacune.</h2>
-        <p class="sub rv">Tu testes, tu gardes ce qui convertit, on recommence.</p>
-      </section>
-
-      <section class="slide" data-sec="marques" data-cap="Mon intérêt, c'est que tu vendes." data-snd="Programme Marques · épisode 4">
-        <div class="bg"><i style="width:80%;height:60%;left:-20%;top:15%;background:#0aa6a0"></i><i style="width:50%;height:40%;right:-5%;top:-10%;background:#d4ff3a;opacity:.4;animation-delay:-5s"></i></div>
-        <div class="grain"></div>
-        <h2 class="big rv">Je gagne plus<br>quand tu <span class="hl">vends plus.</span></h2>
-        <p class="sub rv">Je travaille déjà comme ça avec une marque e-commerce : une partie de ma rémunération dépend de ses ventes. On peut en parler avec toi après 3 mois.</p>
-      </section>
-
-      <section class="slide" data-sec="marques" data-cap="20 minutes, gratuit, en visio." data-snd="Programme Marques · ton tour">
-        <div class="bg"><i style="width:80%;height:60%;left:-10%;top:0;background:#25f4ee;opacity:.55"></i><i style="width:60%;height:50%;right:-15%;bottom:0;background:#1d3cff;animation-delay:-4s"></i></div>
-        <div class="grain"></div>
-        <span class="kicker rv">Diagnostic gratuit</span>
-        <h2 class="big rv">On regarde<br>tes pubs <span class="cy">ensemble&nbsp;?</span></h2>
-        <p class="sub rv">Je te dis ce que je ferais à ta place. Si ça ne colle pas, je te le dis en 5 minutes.</p>
-        <a class="cta alt rv" data-cal="marques-cta" href="#">Réserver mes 20 minutes</a>
-      </section>
-
-      <!-- RESTOS -->
-      <section class="slide" data-sec="restos" id="restos" data-cap="Le programme pour les restaurants et les bars." data-snd="Les 1 000 du Quartier · épisode 1">
-        <div class="bg"><i style="width:80%;height:60%;left:-10%;top:5%;background:#ff2d55"></i><i style="width:60%;height:50%;right:-15%;bottom:5%;background:#ff8a00;opacity:.7;animation-delay:-6s"></i></div>
-        <div class="grain"></div>
-        <span class="kicker rv"><span class="dot"></span>Restaurants et bars</span>
-        <h2 class="big rv">Les 1 000<br>du <span class="hl">Quartier.</span></h2>
-        <p class="sub rv">Tes 1 000 premiers vrais abonnés TikTok en 90 jours. Des gens du coin, qui passent la porte.</p>
-      </section>
-
-      <section class="slide" data-sec="restos" data-cap="Pas d'achat d'abonnés. Pas de concours national. Que du local." data-snd="Les 1 000 du Quartier · épisode 2">
-        <div class="bg"><i style="width:70%;height:50%;left:-15%;top:0;background:#7a1030"></i><i style="width:60%;height:50%;right:-10%;bottom:10%;background:#ff2d55;opacity:.8;animation-delay:-3s"></i></div>
-        <div class="grain"></div>
-        <h2 class="big rv">90 jours.<br><span class="pk">3 étapes.</span></h2>
-        <div class="stack">
-          <div class="chip rv"><span style="background:var(--pink);color:#fff">M1</span><div>Les fondations<small>Profil optimisé, 2 tournages, 12 vidéos, QR code en salle</small></div></div>
-          <div class="chip rv"><span style="background:var(--pink);color:#fff">M2</span><div>L'accélération<small>15 vidéos, créateurs locaux invités, jeu-concours abonnés</small></div></div>
-          <div class="chip rv"><span style="background:var(--pink);color:#fff">M3</span><div>L'autonomie<small>15 vidéos, une soirée annoncée sur TikTok, ton équipe formée</small></div></div>
-        </div>
-      </section>
-
-      <section class="slide" data-sec="restos" data-cap="Si on n'y est pas, je continue." data-snd="Les 1 000 du Quartier · épisode 3">
-        <div class="bg"><i style="width:80%;height:60%;left:0;top:10%;background:#d4ff3a;opacity:.35"></i><i style="width:60%;height:50%;right:-15%;bottom:0;background:#ff2d55;animation-delay:-7s"></i></div>
-        <div class="grain"></div>
-        <span class="kicker rv">La garantie</span>
-        <h2 class="big rv">Pas 1 000 au<br>90<sup style="font-size:.5em">e</sup> jour&nbsp;?<br><span class="hl">Je continue.</span></h2>
-        <p class="sub rv">Gratuitement, jusqu'à 2 mois de plus, tant que les tournages prévus ont eu lieu.</p>
-      </section>
-
-      <section class="slide" data-sec="restos" data-cap="Je tourne et je monte moi-même. D'où la limite." data-snd="Les 1 000 du Quartier · épisode 4">
-        <div class="bg"><i style="width:80%;height:60%;left:-10%;top:10%;background:#ff2d55"></i><i style="width:60%;height:50%;right:-10%;bottom:10%;background:#2b0a3d;animation-delay:-4s"></i></div>
-        <div class="grain"></div>
-        <span class="kicker rv"><span class="dot"></span>Places limitées</span>
-        <div class="counter rv" style="font-size:clamp(130px,42vw,190px);background:linear-gradient(180deg,#fff 30%,var(--pink));-webkit-background-clip:text;background-clip:text">3</div>
-        <h2 class="big rv" style="font-size:clamp(30px,9vw,42px)">établissements à la fois.<br><span class="pk">Pas un de plus.</span></h2>
-        <a class="cta rv" data-cal="restos-cta" href="#">Vérifier s'il reste une place</a>
-        <p class="cta-sub rv">Diagnostic gratuit de 20 min en visio</p>
-      </section>
-
-      <!-- FIN -->
-      <section class="slide" data-sec="fin" data-cap="Merci d'avoir regardé jusqu'au bout." data-snd="Remz Studio · fin du fil">
-        <div class="bg"><i style="width:70%;height:50%;left:-10%;top:5%;background:#ff2d55"></i><i style="width:70%;height:50%;right:-10%;bottom:5%;background:#25f4ee;opacity:.6;animation-delay:-5s"></i></div>
-        <div class="grain"></div>
-        <h2 class="big rv">Tu as tout vu.<br>On en <span class="hl">parle&nbsp;?</span></h2>
-        <p class="sub rv">20 minutes, gratuit, sans engagement.</p>
-        <a class="cta alt rv" data-cal="fin-marques" href="#">Je suis une marque</a>
-        <a class="cta rv" data-cal="fin-restos" href="#" style="margin-top:12px;animation-delay:-1.2s">Je suis un resto ou un bar</a>
-      </section>
-    </main>
-
-    <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>Glisse vers le haut</div>
-
-    <div class="cap" id="cap"><b>@remcomzz</b><p id="capTxt"></p><div class="snd"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V5l12-2v13" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><em id="snd"></em></div></div>
+    <div class="cap ui" id="cap"><b>@remcomzz</b><p id="capTxt"></p></div>
 
     <aside class="rail">
-      <a class="av" href="https://www.tiktok.com/@remcomzz" target="_blank" rel="noopener" aria-label="Voir le compte TikTok">R</a>
-      <button class="act-btn" id="like" aria-label="J'aime"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.8 1.2 5.2 3 1.4-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>J'aime</button>
-      <button class="act-btn" id="faq" aria-label="Questions"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.5 1.3 4.8 3.4 6.4L4.6 21.5l4.2-2.1c1 .3 2.1.4 3.2.4 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/><circle cx="8" cy="11.5" r="1.3" fill="#000"/><circle cx="12" cy="11.5" r="1.3" fill="#000"/><circle cx="16" cy="11.5" r="1.3" fill="#000"/></svg>Questions</button>
-      <a class="act-btn book" id="book" data-cal="rail" href="#" target="_blank" rel="noopener" aria-label="Réserver"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#ff2d55"/><rect x="7" y="2.5" width="2.4" height="5" rx="1.2" fill="#fff"/><rect x="14.6" y="2.5" width="2.4" height="5" rx="1.2" fill="#fff"/><path d="M8 15.2l2.6 2.4L16 12.6" stroke="#000" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Réserver</a>
-      <button class="act-btn" id="share" aria-label="Partager"><svg viewBox="0 0 24 24"><path fill="#fff" d="M13.5 4.5v4C6.5 9 3.5 13.5 3 19.5c2-3.2 5-4.8 10.5-4.8v4.3L21 11.8 13.5 4.5z"/></svg>Partager</button>
-      <div class="disc" aria-hidden="true"></div>
+      <button class="av ui" id="av" aria-label="Voir le profil">R</button>
+      <button class="act-btn ui" id="like" aria-label="J'aime"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.8 1.2 5.2 3 1.4-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>J'aime</button>
+      <button class="act-btn ui" id="faq" aria-label="Questions"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.5 1.3 4.8 3.4 6.4L4.6 21.5l4.2-2.1c1 .3 2.1.4 3.2.4 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/><circle cx="8" cy="11.5" r="1.3" fill="#000"/><circle cx="12" cy="11.5" r="1.3" fill="#000"/><circle cx="16" cy="11.5" r="1.3" fill="#000"/></svg>Questions</button>
+      <a class="act-btn ui" id="book" data-cal="rail" href="#" aria-label="Réserver"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fff"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#ff2d55"/><rect x="7" y="2.5" width="2.4" height="5" rx="1.2" fill="#fff"/><rect x="14.6" y="2.5" width="2.4" height="5" rx="1.2" fill="#fff"/><path d="M8 15.2l2.6 2.4L16 12.6" stroke="#000" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Réserver</a>
+      <button class="act-btn ui" id="share" aria-label="Partager"><svg viewBox="0 0 24 24"><path fill="#fff" d="M13.5 4.5v4C6.5 9 3.5 13.5 3 19.5c2-3.2 5-4.8 10.5-4.8v4.3L21 11.8 13.5 4.5z"/></svg>Partager</button>
     </aside>
 
-    <div class="prog"><i id="bar"></i></div>
-    <div class="dock" id="dock"></div>
+    <div class="prog ui"><i id="bar"></i></div>
+    <div class="dock ui" id="dock"></div>
 
-    <div class="sheet-bg" id="sheetBg"></div>
+    <div class="shade" id="shade"></div>
     <div class="sheet" id="sheet" role="dialog" aria-label="Questions fréquentes">
       <div class="grab"></div>
       <h3>Questions fréquentes</h3>
@@ -297,102 +202,247 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <a class="cta" data-cal="faq" href="#">Poser ma question en direct (20 min)</a>
     </div>
 
+    <section class="profile" id="profile" aria-label="Profil">
+      <div class="pbar"><button id="pBack" aria-label="Retour">‹</button>@remcomzz</div>
+      <div class="phead">
+        <div class="pav" id="pav">R</div>
+        <div class="pname">Remz Studio</div>
+        <div class="phandle">@remcomzz</div>
+        <div class="stats" id="stats"></div>
+        <div class="pbtns"><a class="main" data-cal="profil" href="#">Réserver un appel</a><a href="https://www.tiktok.com/@remcomzz" target="_blank" rel="noopener">Voir mon TikTok</a></div>
+        <p class="pbio">Je fais des vidéos qui font vendre, en ligne comme au comptoir. Marques e-commerce et restos, bars, commerces de quartier.</p>
+      </div>
+      <div class="ptabs" id="ptabs"><button class="act" data-pane="histoire">Mon histoire</button><button data-pane="avis" id="tabAvis">Avis clients</button></div>
+      <div class="pane act" id="pane-histoire">
+        <div class="grid" id="tiles"></div>
+        <div class="story" id="story"></div>
+      </div>
+      <div class="pane" id="pane-avis"><div class="reviews" id="reviews"></div></div>
+    </section>
+
     <div class="toast" id="toast"></div>
   </div>
 </div>
 
 <script>
 {
-  const CAL='https://calendly.com/contact-remzstudio/30min?utm_source=tiktok&utm_medium=bio&utm_campaign=feed&utm_content=';
-  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-  const feed=$('#feed'), slides=$$('.slide'), phone=$('#phone');
+/* ============ À REMPLIR ============
+   photo : lien d'une photo carrée ('' = le « R » reste)
+   stats : une ligne par chiffre affiché sur le profil
+   avis  : vrais avis clients, avec leur accord. Liste vide = onglet masqué */
+const CONFIG={
+  photo:'',
+  stats:[['60 k','Abonnés']],
+  avis:[]   // ex. {nom:'Prénom N.',role:'Marque e-commerce',texte:'…'}
+};
+/* =================================== */
 
-  // Liens de réservation : la source suit l'écran (marque, resto…)
-  $$('[data-cal]').forEach(a=>{a.target='_blank';a.rel='noopener';a.href=CAL+a.dataset.cal});
-  const book=$('#book');
+const CAL='https://calendly.com/contact-remzstudio/30min?utm_source=tiktok&utm_medium=bio&utm_campaign=feed2&utm_content=';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const feed=$('#feed'),phone=$('#phone');
+const bg=(a,b)=>`<div class="bg"><i style="width:75%;height:55%;left:-12%;top:6%;background:${a}"></i><i style="width:65%;height:50%;right:-14%;bottom:6%;background:${b};animation-delay:-6s"></i></div>`;
 
-  // Questions
-  const QS=[
-    ['Je dois filmer moi-même&nbsp;?','Marques : oui, tu m\'envoies tes rushs produit, je fais tout le reste. Restos : je viens tourner sur place, 2 demi-journées par mois.'],
-    ['C\'est combien&nbsp;?','Ça dépend de ton activité et de ce dont tu as besoin. On en parle pendant le diagnostic, et tu repars avec un chiffre clair.'],
-    ['Tu travailles partout en France&nbsp;?','Les marques, oui, tout se fait à distance. Pour les restos, les tournages sont sur place : on vérifie ensemble que c\'est faisable chez toi.'],
-    ['C\'est quoi un « vrai » abonné&nbsp;?','Une personne réelle, surtout de ta ville. On le vérifie chaque mois dans les statistiques TikTok de ton compte.'],
-    ['Il y a un engagement&nbsp;?','Les programmes durent 3 mois, le temps que les résultats arrivent. Le diagnostic, lui, n\'engage à rien.']
-  ];
-  $('#qs').innerHTML=QS.map(([q,a])=>`<div class="q"><div class="pp">?</div><div><b>Question fréquente</b><p>${q}</p></div></div><div class="q ans"><div class="pp me">R</div><div><b>@remcomzz</b><p>${a}</p></div></div>`).join('');
+const START={gate:'pick',cap:'Choisis ton fil.',bg:['#ff2d55','#25f4ee'],html:`
+  <span class="kicker rv"><span class="dot"></span>Le programme Remz Studio</span>
+  <h1 class="big rv">Avant tout,<br>tu es…</h1>
+  <div class="pick rv">
+    <button class="m" data-pick="marques">Une marque e-commerce<small>Tu vends en ligne</small></button>
+    <button class="r" data-pick="restos">Un établissement<small>Restaurant, bar, commerce de quartier</small></button>
+  </div>`};
 
-  // Points de progression
-  $('#dock').innerHTML=slides.map(()=>'<span class="pip"></span>').join('');
-  const pips=$$('.pip');
+const WHO={gate:'profile',cap:'Qui est derrière tout ça ?',bg:['#5b2bff','#ff2d55'],html:`
+  <span class="kicker rv">Qui suis-je&nbsp;?</span>
+  <h2 class="big md rv">Avant de bosser ensemble,<br><span class="pk">fais connaissance.</span></h2>
+  <p class="sub rv">Touche ma photo de profil, à droite. Mon histoire et mes chiffres s'ouvrent.</p>`};
 
-  // Compteur animé
-  let counted=false;
-  function count(){
-    if(counted)return;counted=true;
-    const el=$('#count'),to=+el.dataset.to,t0=performance.now();
-    (function step(t){const p=Math.min(1,(t-t0)/1400),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('fr-FR');if(p<1)requestAnimationFrame(step)})(t0);
-  }
+const PATHS={
+ marques:[
+  {gate:'like',cap:'Pour les marques qui vendent en ligne.',bg:['#0b5f7a','#25f4ee'],html:`
+   <span class="kicker rv" style="color:var(--cyan)">Marques e-commerce</span>
+   <h2 class="big rv">Tu scrolles.<br>Tes clients <span class="cy">aussi.</span></h2>
+   <p class="sub rv">Je fais les pubs vidéo qui les arrêtent. Et qui les font acheter.</p>`},
+  WHO,
+  {gate:'like',cap:'Le problème que toutes les marques connaissent.',bg:['#14143a','#0aa6a0'],html:`
+   <h2 class="big rv">Ta pub marchait.<br>Puis elle <span class="cy">s'est usée.</span></h2>
+   <p class="sub rv">Même visuel, même accroche : ton audience a déjà vu. Il te faut du neuf tous les mois, sans y passer tes soirées.</p>`},
+  {gate:'like',cap:'Tu filmes avec ton téléphone. Je fais le reste.',bg:['#1d3cff','#0aa6a0'],html:`
+   <h2 class="big rv">Tu m'envoies <span class="cy">tes rushs.</span></h2>
+   <div class="stack">
+    <div class="chip rv"><span>1</span><div>Je trouve les angles<small>Accroches, idées, scripts</small></div></div>
+    <div class="chip rv"><span>2</span><div>Je monte, je fais la voix off<small>Rythme, sous-titres, musique</small></div></div>
+    <div class="chip rv"><span>3</span><div>Tu reçois des pubs prêtes<small>Plusieurs formats pour tester</small></div></div>
+   </div>`},
+  {gate:'like',cap:'Pensées pour Meta et TikTok.',bg:['#3a0ca3','#25f4ee'],html:`
+   <span class="kicker rv">Chaque mois</span>
+   <div class="counter rv">8</div>
+   <h2 class="big md rv">nouvelles pubs.<br><span class="cy">3 formats</span> chacune.</h2>
+   <p class="sub rv">Tu testes, tu gardes ce qui convertit, on recommence.</p>`},
+  {gate:'like',cap:'Mon intérêt, c\'est que tu vendes.',bg:['#0aa6a0','#d4ff3a'],html:`
+   <h2 class="big rv">Je gagne plus<br>quand tu <span class="hl">vends plus.</span></h2>
+   <p class="sub rv">Je travaille déjà comme ça avec une marque e-commerce : une partie de ma rémunération dépend de ses ventes. On peut en parler avec toi après 3 mois.</p>`},
+  {gate:null,cap:'20 minutes, gratuit, en visio.',bg:['#25f4ee','#1d3cff'],html:`
+   <span class="kicker rv">Diagnostic gratuit</span>
+   <h2 class="big rv">On regarde<br>tes pubs <span class="cy">ensemble&nbsp;?</span></h2>
+   <p class="sub rv">Je te dis ce que je ferais à ta place. Si ça ne colle pas, je te le dis en 5 minutes.</p>
+   <a class="cta alt rv" data-cal="fin" href="#">Réserver mes 20 minutes</a>`}
+ ],
+ restos:[
+  {gate:'like',cap:'Pour les restos, bars et commerces de quartier.',bg:['#ff2d55','#ff8a00'],html:`
+   <span class="kicker rv"><span class="dot"></span>Établissements</span>
+   <h2 class="big rv">Les 1 000<br>du <span class="hl">Quartier.</span></h2>
+   <p class="sub rv">Tes 1 000 premiers vrais abonnés TikTok en 90 jours. Des gens du coin, qui passent la porte.</p>`},
+  WHO,
+  {gate:'like',cap:'Pas d\'achat d\'abonnés. Que du local.',bg:['#7a1030','#ff2d55'],html:`
+   <h2 class="big rv">90 jours.<br><span class="pk">3 étapes.</span></h2>
+   <div class="stack">
+    <div class="chip rv"><span style="background:var(--pink);color:#fff">M1</span><div>Les fondations<small>Profil optimisé, 2 tournages, 12 vidéos, QR code en salle</small></div></div>
+    <div class="chip rv"><span style="background:var(--pink);color:#fff">M2</span><div>L'accélération<small>15 vidéos, créateurs locaux invités, jeu-concours abonnés</small></div></div>
+    <div class="chip rv"><span style="background:var(--pink);color:#fff">M3</span><div>L'autonomie<small>15 vidéos, une soirée annoncée sur TikTok, ton équipe formée</small></div></div>
+   </div>`},
+  {gate:'like',cap:'Si on n\'y est pas, je continue.',bg:['#6b7d00','#ff2d55'],html:`
+   <span class="kicker rv">La garantie</span>
+   <h2 class="big rv">Pas 1 000 au<br>90<sup style="font-size:.5em">e</sup> jour&nbsp;?<br><span class="hl">Je continue.</span></h2>
+   <p class="sub rv">Gratuitement, jusqu'à 2 mois de plus, tant que les tournages prévus ont eu lieu.</p>`},
+  {gate:null,cap:'Je tourne et je monte moi-même. D\'où la limite.',bg:['#ff2d55','#2b0a3d'],html:`
+   <span class="kicker rv"><span class="dot"></span>Places limitées</span>
+   <div class="counter rv" style="background:linear-gradient(180deg,#fff 30%,var(--pink));-webkit-background-clip:text;background-clip:text">3</div>
+   <h2 class="big md rv">établissements à la fois.<br><span class="pk">Pas un de plus.</span></h2>
+   <a class="cta rv" data-cal="fin" href="#">Vérifier s'il reste une place</a>
+   <p class="cta-sub rv">Diagnostic gratuit de 20 min en visio</p>`}
+ ]
+};
 
-  // Écran actif
-  let cur=-1;
-  function setActive(i){
-    if(i===cur)return;cur=i;
-    slides.forEach((s,k)=>s.classList.toggle('on',k===i));
-    pips.forEach((p,k)=>p.classList.toggle('on',k===i));
-    const s=slides[i];
-    $('#capTxt').textContent=s.dataset.cap;$('#snd').textContent=s.dataset.snd+'   ·   '+s.dataset.snd;
-    const sec=s.dataset.sec;
-    $('#tabM').classList.toggle('act',sec==='marques');$('#tabR').classList.toggle('act',sec==='restos');
-    book.href=CAL+'rail-'+(sec==='restos'?'restos':sec==='marques'?'marques':'general');
-    $('#like').classList.toggle('liked',!!liked[i]);
-    const bar=$('#bar');bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');
-    $('#hint').style.opacity=i===0?1:0;
-    if(s.querySelector('#count'))count();
-  }
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)setActive(slides.indexOf(e.target))}),{root:feed,threshold:[.6]});
-  slides.forEach(s=>io.observe(s));
+/* Profil */
+const TILES=[
+ ['01','Le début','Un compte TikTok parti de zéro','#ff2d55','#5b2bff'],
+ ['02','60 000','abonnés, à force de tester ce qui accroche','#0aa6a0','#14143a'],
+ ['03','Les marques','des pubs payées en partie aux ventes','#1d3cff','#25f4ee'],
+ ['04','Les restos','des vidéos qui remplissent la salle','#ff8a00','#ff2d55'],
+ ['05','Remz Studio','le studio, aujourd\'hui','#3a0ca3','#d4ff3a'],
+ ['06','Toi ?','la suite s\'écrit ensemble','#222','#ff2d55']
+];
+$('#tiles').innerHTML=TILES.map(([n,t,s,a,b])=>`<div class="tile" style="background:linear-gradient(160deg,${a},${b})"><span class="n">${n}</span><b>${t}</b><small>${s}</small></div>`).join('');
+$('#story').innerHTML=`
+ <h4>Mon histoire</h4>
+ <p>J'ai lancé mon compte TikTok sans réseau et sans budget. Vidéo après vidéo, j'ai appris ce qui fait qu'on s'arrête, qu'on reste et qu'on passe à l'action. Résultat : 60 000 abonnés.</p>
+ <p>Aujourd'hui je mets ce savoir-faire au service des autres. Je crée chaque mois les pubs vidéo d'une marque e-commerce, payées en partie sur ses ventes, et je fais le contenu d'un restaurant, des réseaux jusqu'aux écrans en salle.</p>`;
+$('#stats').innerHTML=CONFIG.stats.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+if(CONFIG.avis.length){
+  $('#reviews').innerHTML=CONFIG.avis.map(a=>`<div class="rev"><div class="who"><div class="pp">${esc(a.nom[0])}</div><div><b>${esc(a.nom)}</b><span>${esc(a.role)}</span></div></div><p>${esc(a.texte)}</p></div>`).join('');
+}else $('#tabAvis').remove();
+if(CONFIG.photo){[$('#av'),$('#pav')].forEach(e=>{e.style.backgroundImage=`url("${CONFIG.photo}")`;e.textContent=''})}
 
-  // Onglets et boutons de choix
-  $$('[data-go]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.go).scrollIntoView({behavior:'smooth'})));
+const QS=[
+ ['Je dois filmer moi-même&nbsp;?','Marques : oui, tu m\'envoies tes rushs produit, je fais tout le reste. Établissements : je viens tourner sur place, 2 demi-journées par mois.'],
+ ['C\'est combien&nbsp;?','Ça dépend de ton activité et de tes besoins. On en parle pendant le diagnostic, et tu repars avec un chiffre clair.'],
+ ['Tu travailles partout en France&nbsp;?','Les marques, oui, tout se fait à distance. Pour les établissements, les tournages sont sur place : on vérifie ensemble que c\'est faisable chez toi.'],
+ ['C\'est quoi un « vrai » abonné&nbsp;?','Une personne réelle, surtout de ta ville. On le vérifie chaque mois dans les statistiques TikTok de ton compte.'],
+ ['Il y a un engagement&nbsp;?','Les programmes durent 3 mois, le temps que les résultats arrivent. Le diagnostic, lui, n\'engage à rien.']
+];
+$('#qs').innerHTML=QS.map(([q,a])=>`<div class="q"><div class="pp">?</div><div><b>Question fréquente</b><p>${q}</p></div></div><div class="q ans"><div class="pp me">R</div><div><b>@remcomzz</b><p>${a}</p></div></div>`).join('');
 
-  // J'aime + double tap
-  const liked={};
-  function heart(x,y){
-    const r=phone.getBoundingClientRect(),h=document.createElement('div');
-    h.className='burst';h.style.left=(x-r.left)+'px';h.style.top=(y-r.top)+'px';
-    h.innerHTML='<svg viewBox="0 0 24 24" width="110" height="110"><path fill="#ff2d55" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.8 1.2 5.2 3 1.4-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
-    phone.appendChild(h);setTimeout(()=>h.remove(),850);
-  }
-  function like(on){liked[cur]=on;const b=$('#like');b.classList.remove('liked');void b.offsetWidth;b.classList.toggle('liked',on)}
-  $('#like').addEventListener('click',()=>like(!liked[cur]));
-  let lastTap=0;
-  feed.addEventListener('click',e=>{
-    if(e.target.closest('a,button'))return;
-    const t=Date.now();
-    if(t-lastTap<320){heart(e.clientX,e.clientY);like(true);lastTap=0}else lastTap=t;
-  });
+/* État du fil */
+let path=null,list=[START],unlocked=1,cur=0,proUnlock=false;
+let done={};
 
-  // Panneau questions
-  const open=v=>phone.classList.toggle('open',v);
-  $('#faq').addEventListener('click',()=>open(true));
-  $('#sheetBg').addEventListener('click',()=>open(false));
+feed.addEventListener('scroll',()=>{const i=Math.round(feed.scrollTop/feed.clientHeight);if(i!==cur)setActive(i)},{passive:true});
 
-  // Partager
-  function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
-  $('#share').addEventListener('click',async()=>{
-    const url=location.origin+location.pathname;
-    try{if(navigator.share){await navigator.share({title:'Remz Studio',url});return}await navigator.clipboard.writeText(url);toast('Lien copié')}
-    catch(e){if(e&&e.name!=='AbortError')toast(url)}
-  });
+function calLinks(root){root.querySelectorAll('[data-cal]').forEach(a=>{a.target='_blank';a.rel='noopener';a.href=CAL+(path||'general')+'-'+a.dataset.cal})}
+function mk(s,i){
+  const el=document.createElement('section');el.className='slide';el.dataset.i=i;
+  el.innerHTML=bg(...s.bg)+s.html;calLinks(el);
+  el.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.pick)));
+  return el;
+}
+function render(){
+  feed.innerHTML='';list.slice(0,unlocked).forEach((s,i)=>feed.appendChild(mk(s,i)));
+  $('#dock').innerHTML=list.map(()=>'<span class="pip"></span>').join('');
+}
+function choose(p){
+  path=p;list=[START,...PATHS[p]];unlocked=2;done={0:true};
+  render();calLinks(document);setActive(0);
+  setTimeout(()=>go(1),60);
+}
+function unlockNext(){
+  if(unlocked>=list.length)return;
+  if(cur===unlocked-1){feed.appendChild(mk(list[unlocked],unlocked));unlocked++}
+  setTimeout(()=>go(cur+1),450);
+}
+function go(i){const el=feed.children[i];if(el){el.scrollIntoView({behavior:'smooth'});setActive(i)}}
 
-  // Clavier sur ordinateur
-  addEventListener('keydown',e=>{
-    if(e.key==='Escape')open(false);
-    if(['ArrowDown','PageDown','j'].includes(e.key)){e.preventDefault();slides[Math.min(cur+1,slides.length-1)].scrollIntoView({behavior:'smooth'})}
-    if(['ArrowUp','PageUp','k'].includes(e.key)){e.preventDefault();slides[Math.max(cur-1,0)].scrollIntoView({behavior:'smooth'})}
-  });
+function setActive(i){
+  cur=i;const s=list[i];if(!s)return;
+  $$('.slide').forEach(el=>el.classList.toggle('on',+el.dataset.i===i));
+  $$('.pip').forEach((p,k)=>{p.classList.toggle('on',k===i);p.classList.toggle('lock',k>=unlocked)});
+  $('#bar').style.width=(list.length>1?i/(list.length-1)*100:0)+'%';
+  $('#capTxt').textContent=s.cap;
+  $('#tabM').classList.toggle('act',path==='marques');$('#tabR').classList.toggle('act',path==='restos');
+  $('#book').href=CAL+(path||'general')+'-rail';
+  const need=!done[i]&&s.gate;
+  $('#like').classList.toggle('focus',need==='like');
+  $('#av').classList.toggle('focus',need==='profile');
+  $('#like').classList.toggle('liked',!!(done[i]&&s.gate==='like'));
+  const g=$('#gate'),arr=g.querySelector('.arrow');
+  g.classList.remove('up');
+  if(need==='like'){$('#gateTxt').textContent='Like pour voir la suite';arr.textContent='→';g.classList.add('show')}
+  else if(need==='profile'){$('#gateTxt').textContent='Touche ma photo pour continuer';arr.textContent='→';g.classList.add('show')}
+  else if(i<unlocked-1){$('#gateTxt').textContent='Glisse vers le haut';arr.textContent='↑';g.classList.add('show','up')}
+  else g.classList.remove('show');
+}
 
-  setActive(0);
+function heart(x,y){
+  const r=phone.getBoundingClientRect(),h=document.createElement('div');
+  h.className='burst';h.style.left=(x-r.left)+'px';h.style.top=(y-r.top)+'px';
+  h.innerHTML='<svg viewBox="0 0 24 24" width="120" height="120"><path fill="#ff2d55" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.8 1.2 5.2 3 1.4-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+  phone.appendChild(h);setTimeout(()=>h.remove(),850);
+}
+function like(x,y){
+  const s=list[cur];
+  if(s.gate==='pick'){toast('Choisis d\'abord ton fil');return}
+  if(s.gate==='profile'&&!done[cur]){toast('Touche ma photo de profil');return}
+  if(x!==undefined)heart(x,y);
+  const b=$('#like');b.classList.remove('liked');void b.offsetWidth;b.classList.add('liked');
+  if(s.gate==='like'&&!done[cur]){done[cur]=true;setActive(cur);unlockNext()}
+}
+$('#like').addEventListener('click',()=>{const r=$('#like').getBoundingClientRect();like(r.left+r.width/2,r.top)});
+let lastTap=0;
+feed.addEventListener('click',e=>{
+  if(e.target.closest('a,button'))return;
+  const t=Date.now();if(t-lastTap<320){like(e.clientX,e.clientY);lastTap=0}else lastTap=t;
+});
+
+const openPro=v=>phone.classList.toggle('pro-open',v);
+$('#av').addEventListener('click',()=>{
+  openPro(true);
+  if(list[cur]&&list[cur].gate==='profile'&&!done[cur]){done[cur]=true;proUnlock=true}
+});
+$('#pBack').addEventListener('click',()=>{openPro(false);if(proUnlock){proUnlock=false;setActive(cur);setTimeout(unlockNext,350)}});
+$$('.ptabs button').forEach(b=>b.addEventListener('click',()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('act',x===b));$$('.pane').forEach(p=>p.classList.toggle('act',p.id==='pane-'+b.dataset.pane))}));
+
+$$('[data-path]').forEach(b=>b.addEventListener('click',()=>{if(path!==b.dataset.path)choose(b.dataset.path)}));
+
+const faq=v=>phone.classList.toggle('faq-open',v);
+$('#faq').addEventListener('click',()=>faq(true));
+$('#shade').addEventListener('click',()=>faq(false));
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1600)}
+$('#share').addEventListener('click',async()=>{
+  const url=location.origin+location.pathname;
+  try{if(navigator.share){await navigator.share({title:'Remz Studio',url});return}await navigator.clipboard.writeText(url);toast('Lien copié')}
+  catch(e){if(e&&e.name!=='AbortError')toast(url)}
+});
+
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){faq(false);if(phone.classList.contains('pro-open'))$('#pBack').click()}
+  if(e.key===' '){e.preventDefault();like()}
+  if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+  if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+});
+
+calLinks(document);
+render();
+setActive(0);
 }
 </script>
 </body>
