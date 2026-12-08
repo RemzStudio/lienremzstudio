@@ -238,6 +238,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .gold-slide::after{background:radial-gradient(80% 50% at 50% 30%,rgba(245,197,66,.25),transparent),linear-gradient(90deg,rgba(0,0,0,.3),transparent 70%)!important}
 .on .qrs i{transform:rotate(calc((var(--k) - 2.5)*5deg)) scale(1)}
 .qrs .x30{position:absolute;right:0;top:-6px;font-size:30px;font-weight:900;background:linear-gradient(180deg,#fff3c4,#f5c542 45%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.pnext{height:55%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding-top:30px;color:#8d8d96;font-size:14px;font-weight:700}
+.pnext span{font-size:28px;color:#fff;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
 /* Vidéos */
 .vslide{padding:0;background:#000}
 .vslide video{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover}
@@ -320,6 +323,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
       </div>
       <div class="psec" id="avisSec"><h4>Ils en parlent</h4><div class="reviews" id="reviews"></div></div>
       <div class="pdock"><a class="main" data-cal="profil" href="#">Réserver un appel</a><a href="https://www.tiktok.com/@remcomzz" target="_blank" rel="noopener">Mon TikTok</a></div>
+      <div class="pnext" id="pnext"><span>↓</span>Continue à scroller pour la suite</div>
     </section>
 
     <div class="story-v" id="story-v"><div class="sbar"><i></i></div><div class="shead"><img src="remz.jpg" alt=""><b>remcomzz</b><button class="sclose" aria-label="Fermer">✕</button></div><video src="v/story.mp4" playsinline preload="none"></video><p class="shint">Touche pour voir mon profil</p></div>
@@ -580,11 +584,14 @@ function openStory(){
   v.onended=end;st.querySelector('.sclose').onclick=e=>{e.stopPropagation();end()};st.onclick=end;
 }
 $('#av').addEventListener('click',()=>{
+  $('#profile').scrollTop=0;
   if(HAS.has('story')&&!storySeen){openStory();return}
   openPro(true);
   if(list[cur]&&list[cur].gate==='profile'&&!done[cur]){done[cur]=true;proUnlock=true}
 });
-$('#pBack').addEventListener('click',()=>{openPro(false);if(proUnlock){proUnlock=false;setActive(cur);setTimeout(unlockNext,350)}});
+function closePro(next){openPro(false);if(proUnlock){proUnlock=false;setActive(cur);setTimeout(unlockNext,350)}else if(next)setTimeout(()=>go(cur+1),400)}
+$('#pBack').addEventListener('click',()=>closePro(false));
+$('#profile').addEventListener('scroll',e=>{const p=e.target;if(phone.classList.contains('pro-open')&&p.scrollTop+p.clientHeight>=p.scrollHeight-$('#pnext').offsetHeight*.4)closePro(true)},{passive:true});
 
 $$('[data-path]').forEach(b=>b.addEventListener('click',()=>{if(path!==b.dataset.path)choose(b.dataset.path)}));
 
