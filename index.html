@@ -238,6 +238,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .gold-slide::after{background:radial-gradient(80% 50% at 50% 30%,rgba(245,197,66,.25),transparent),linear-gradient(90deg,rgba(0,0,0,.3),transparent 70%)!important}
 .on .qrs i{transform:rotate(calc((var(--k) - 2.5)*5deg)) scale(1)}
 .qrs .x30{position:absolute;right:0;top:-6px;font-size:30px;font-weight:900;background:linear-gradient(180deg,#fff3c4,#f5c542 45%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+/* Vidéos */
+.vslide{padding:0;background:#000}
+.vslide video{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover}
+.vslide::after{background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.6))!important}
+.snd{position:absolute!important;z-index:3;top:calc(58px + env(safe-area-inset-top));right:12px;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.55);font-size:13px;font-weight:700}
+.av.has-story{border-color:transparent;box-shadow:0 0 0 3px #000,0 0 0 5px var(--pink),0 0 0 6px var(--cyan);opacity:1;filter:none}
+.story-v{position:absolute;inset:0;z-index:15;background:#000;display:none}
+.story-v.show{display:block}
+.story-v video{width:100%;height:100%;object-fit:cover}
+.sbar{position:absolute;z-index:2;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;height:3px;border-radius:2px;background:rgba(255,255,255,.3)}
+.sbar i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+.shead{position:absolute;z-index:2;top:calc(22px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:8px;font-size:14px}
+.shead img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.sclose{margin-left:auto;font-size:22px;width:36px;height:36px}
+.shint{position:absolute;z-index:2;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:rgba(255,255,255,.75)}
 /* photo qui-suis-je */
 .me{position:relative;height:100%;aspect-ratio:1}
 .me img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #fff}
@@ -307,6 +322,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
       <div class="pdock"><a class="main" data-cal="profil" href="#">Réserver un appel</a><a href="https://www.tiktok.com/@remcomzz" target="_blank" rel="noopener">Mon TikTok</a></div>
     </section>
 
+    <div class="story-v" id="story-v"><div class="sbar"><i></i></div><div class="shead"><img src="remz.jpg" alt=""><b>remcomzz</b><button class="sclose" aria-label="Fermer">✕</button></div><video src="v/story.mp4" playsinline preload="none"></video><p class="shint">Touche pour voir mon profil</p></div>
     <div class="toast" id="toast"></div>
   </div>
 </div>
@@ -338,6 +354,8 @@ const START={img:'start',gate:'pick',cap:'Choisis ton fil.',bg:['#ff2d55','#25f4
     <button class="r" data-pick="restos">Un établissement<small>Restaurant, bar, commerce de quartier</small></button>
   </div>`};
 
+/* Vidéos face cam : n'apparaissent que si le fichier v/<nom>.mp4 existe */
+const VID=(vid,cap)=>({vid,gate:null,cap,bg:['#111','#222'],html:''});
 const WHO={img:'qui',gate:'profile',cap:'Qui est derrière tout ça ?',bg:['#5b2bff','#ff2d55'],html:`
   <div class="vis rv" style="height:min(14vh,104px)"><div class="me"><img src="remz.jpg" alt="Elliot, Remz Studio"><span class="ring"></span><span class="tap">→</span></div></div>
   <span class="kicker rv">Qui suis-je&nbsp;?</span>
@@ -351,6 +369,7 @@ const PATHS={
    <span class="kicker rv" style="color:var(--cyan)">Marques e-commerce</span>
    <h2 class="big rv">Tu scrolles.<br>Tes clients <span class="cy">aussi.</span></h2>
    <p class="sub rv">Je fais les pubs vidéo qui les arrêtent. Et qui les font acheter.</p>`},
+  VID('marque-intro','Un mot avant de commencer.'),
   WHO,
   {img:'marque-2',gate:'like',cap:'Le problème que toutes les marques connaissent.',bg:['#14143a','#0aa6a0'],html:`
    <div class="vis rv"><svg viewBox="0 0 300 170">
@@ -377,6 +396,7 @@ const PATHS={
     <div class="chip rv"><span>B</span><div>Ou tu m'envoies le produit<small>Je tourne moi-même, si c'est faisable sans face cam</small></div></div>
     <div class="chip rv"><span>✓</span><div>Je fais tout le reste<small>Angles, accroches, montage, voix off, sous-titres</small></div></div>
    </div>`},
+  VID('marque-systeme','Comment on travaille ensemble.'),
   {img:'marque-4',gate:'like',cap:'Pensées pour Meta et TikTok.',bg:['#3a0ca3','#25f4ee'],html:`
    <div class="vis rv"><div class="wall">${Array.from({length:8},(_,k)=>`<i style="--k:${k}"><b>${k+1}</b></i>`).join('')}</div></div>
    <span class="kicker rv">Chaque mois</span>
@@ -390,6 +410,7 @@ const PATHS={
    </svg><span class="rocket">🚀</span></div>
    <h2 class="big rv">Je gagne plus<br>quand tu <span class="hl">vends plus.</span></h2>
    <p class="sub rv">Je travaille déjà comme ça avec une marque e-commerce : une partie de ma rémunération dépend de ses ventes. On peut en parler avec toi après 3 mois.</p>`},
+  VID('marque-rdv','On en parle 20 minutes ?'),
   {img:'marque-6',gate:null,cap:'20 minutes, gratuit, en visio.',bg:['#25f4ee','#1d3cff'],html:`
    <div class="vis rv" style="height:min(20vh,150px)"><div class="cal"><div class="ch">Diagnostic</div><div class="cb"><b>20</b><span>min</span></div><i class="ok">✓</i></div></div>
    <span class="kicker rv">Diagnostic gratuit</span>
@@ -403,6 +424,7 @@ const PATHS={
    <span class="kicker rv"><span class="dot"></span>Établissements</span>
    <h2 class="big rv">Les 1 000<br>du <span class="hl">Quartier.</span></h2>
    <p class="sub rv">Tes 1 000 premiers vrais abonnés TikTok en 90 jours. Des gens du coin, qui passent la porte.</p>`},
+  VID('etab-intro','Un mot avant de commencer.'),
   WHO,
   {img:'etab-2',gate:'like',cap:'Tu filmes au téléphone. Je fais tout le reste.',bg:['#7a1030','#ff2d55'],html:`
    <div class="vis rv" style="height:min(20vh,150px)"><svg viewBox="0 0 300 120">
@@ -418,6 +440,7 @@ const PATHS={
     <div class="chip rv"><span style="background:var(--pink);color:#fff">M2</span><div>L'accélération<small>15 vidéos, créateurs locaux invités, jeu-concours abonnés</small></div></div>
     <div class="chip rv"><span style="background:var(--pink);color:#fff">M3</span><div>L'autonomie<small>15 vidéos, une soirée annoncée sur TikTok, ton équipe autonome</small></div></div>
    </div>`},
+  VID('etab-systeme','Ce que tu as à faire (presque rien).'),
   {img:'etab-3',gate:'like',cap:'Si on n\'y est pas, je continue.',bg:['#6b7d00','#ff2d55'],html:`
    <div class="vis rv" style="height:min(22vh,160px)"><div class="shield"><svg viewBox="0 0 100 116"><path d="M50 4 L92 20 V58 C92 86 72 104 50 112 C28 104 8 86 8 58 V20 Z" fill="rgba(0,0,0,.35)" stroke="#d4ff3a" stroke-width="5"/><path d="M30 60 L45 75 L72 44" class="draw" pathLength="1" stroke="#d4ff3a" stroke-width="9"/></svg></div></div>
    <span class="kicker rv">La garantie</span>
@@ -428,6 +451,7 @@ const PATHS={
    <span class="kicker rv"><span class="dot" style="background:#f5c542"></span>Offre du moment</span>
    <h2 class="big rv"><span class="gd">30 QR codes</span><br>à coller, offerts.</h2>
    <p class="sub rv">Quand tu rejoins le programme, je t'envoie 30 autocollants QR code qui mènent droit à ton TikTok. Tables, vitrine, comptoir, addition : chaque client devient un abonné potentiel.</p>`},
+  VID('etab-rdv','3 places, pas une de plus.'),
   {img:'etab-4',gate:null,cap:'Je monte tout moi-même. D\'où la limite.',bg:['#ff2d55','#2b0a3d'],html:`
    <div class="vis rv" style="height:min(16vh,120px)"><div class="seats"><i>1</i><i>2</i><i>3</i></div></div>
    <span class="kicker rv"><span class="dot"></span>Places limitées</span>
@@ -461,6 +485,15 @@ const QS=[
 ];
 $('#qs').innerHTML=QS.map(([q,a])=>`<div class="q"><div class="pp">?</div><div><b>Question fréquente</b><p>${q}</p></div></div><div class="q ans"><div class="pp me">R</div><div><b>@remcomzz</b><p>${a}</p></div></div>`).join('');
 
+/* Vidéos disponibles */
+const HAS=new Set();
+const VNAMES=['story','marque-intro','marque-systeme','marque-rdv','etab-intro','etab-systeme','etab-rdv'];
+VNAMES.forEach(n=>fetch('v/'+n+'.mp4',{method:'HEAD'}).then(r=>{if(r.ok&&/video/.test(r.headers.get('content-type')||'')){HAS.add(n);if(n==='story')$('#av').classList.add('has-story')}}).catch(()=>{}));
+let soundOn=false;
+function syncVideos(){
+  $$('.slide video').forEach(v=>{const on=v.closest('.slide').classList.contains('on');v.muted=!soundOn;if(on){v.play().catch(()=>{})}else{v.pause()}});
+  $$('.snd').forEach(b=>b.textContent=soundOn?'🔊 Son activé':'🔇 Activer le son');
+}
 /* État du fil */
 let path=null,list=[START],unlocked=1,cur=0,proUnlock=false;
 let done={};
@@ -468,8 +501,11 @@ let done={};
 feed.addEventListener('scroll',()=>{const i=Math.round(feed.scrollTop/feed.clientHeight);if(i!==cur)setActive(i)},{passive:true});
 
 function calLinks(root){root.querySelectorAll('[data-cal]').forEach(a=>{a.target='_blank';a.rel='noopener';a.href=CAL+(path||'general')+'-'+a.dataset.cal})}
+function io2(){}
 function mk(s,i){
   const el=document.createElement('section');el.className='slide';el.dataset.i=i;
+  if(s.vid){el.classList.add('vslide');el.innerHTML=`<video src="v/${s.vid}.mp4" playsinline muted loop preload="metadata"></video><button class="snd">🔇 Activer le son</button>`;
+    el.querySelector('.snd').addEventListener('click',e=>{e.stopPropagation();soundOn=!soundOn;syncVideos()});io2(el);return el}
   el.innerHTML='<div class="photo"></div>'+bg(...s.bg)+s.html;calLinks(el);if(s.gold)el.classList.add('gold-slide');
   if(s.img){const im=new Image(),ph=el.querySelector('.photo'),u='bg/'+s.img+'.jpg';im.onload=()=>{ph.style.backgroundImage=`url("${u}")`;ph.classList.add('ok');el.classList.add('has-photo')};im.src=u}
   el.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.pick)));
@@ -480,7 +516,7 @@ function render(){
   $('#dock').innerHTML=list.map(()=>'<span class="pip"></span>').join('');
 }
 function choose(p){
-  path=p;list=[START,...PATHS[p]];unlocked=list.indexOf(WHO)+1;done={0:true};
+  path=p;list=[START,...PATHS[p].filter(x=>!x.vid||HAS.has(x.vid))];unlocked=list.indexOf(WHO)+1;done={0:true};
   render();calLinks(document);setActive(0);
   setTimeout(()=>go(1),60);
 }
@@ -496,6 +532,7 @@ function go(i){const el=feed.children[i];if(el){el.scrollIntoView({behavior:'smo
 function setActive(i){
   cur=i;const s=list[i];if(!s)return;
   $$('.slide').forEach(el=>el.classList.toggle('on',+el.dataset.i===i));
+  syncVideos();
   $$('.pip').forEach((p,k)=>{p.classList.toggle('on',k===i);p.classList.toggle('lock',k>=unlocked)});
   $('#bar').style.width=(list.length>1?i/(list.length-1)*100:0)+'%';
   $('#capTxt').textContent=s.cap;
@@ -534,7 +571,16 @@ feed.addEventListener('click',e=>{
 });
 
 const openPro=v=>phone.classList.toggle('pro-open',v);
+let storySeen=false;
+function openStory(){
+  storySeen=true;const st=$('#story-v'),v=st.querySelector('video'),bar=st.querySelector('.sbar i');
+  st.classList.add('show');v.currentTime=0;v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});
+  v.ontimeupdate=()=>{bar.style.width=(v.currentTime/(v.duration||1)*100)+'%'};
+  const end=()=>{v.pause();st.classList.remove('show');$('#av').classList.remove('has-story');$('#av').click()};
+  v.onended=end;st.querySelector('.sclose').onclick=e=>{e.stopPropagation();end()};st.onclick=end;
+}
 $('#av').addEventListener('click',()=>{
+  if(HAS.has('story')&&!storySeen){openStory();return}
   openPro(true);
   if(list[cur]&&list[cur].gate==='profile'&&!done[cur]){done[cur]=true;proUnlock=true}
 });

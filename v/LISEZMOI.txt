@@ -1,0 +1,3 @@
+Vidéos face cam : v/<nom>.mp4 (vertical 9:16).
+Noms : story, marque-intro, marque-systeme, marque-rdv, etab-intro, etab-systeme, etab-rdv.
+Une vidéo absente = l'écran n'apparaît pas.
