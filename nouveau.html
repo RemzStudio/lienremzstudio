@@ -50,7 +50,7 @@ footer a{color:inherit}
 
   <section class="offers" id="offers"></section>
 
-  <a class="gift" id="gift" href="#"><i>🎁</i><span>Plan d'action TikTok offert</span><u>Je le veux</u></a>
+  <a class="gift" id="gift" href="#"><i>🎁</i><span>Tes 3 prochaines vidéos, prêtes à tourner</span><u>Gratuit</u></a>
   <footer>Remz Studio · <a href="https://www.tiktok.com/@remcomzz">TikTok</a></footer>
 </main>
 <script>
@@ -59,7 +59,7 @@ const CONFIG={
   formation:'/formation',
   audit:'https://analyse.remzstudio.fr',
   ia:'https://analyse.remzstudio.fr/services-ia',
-  cadeau:'/cadeau'
+  cadeau:'' /* https://methode.remzstudio.fr/plan?s=tiktok une fois en ligne */
 };
 const OFFERS=[
   {tag:'Formation',title:'De 0 à 10k abonnés pour ton business',text:'La méthode complète en vidéo.',price:'249 € HT',sub:' · appel avec moi en option',href:CONFIG.formation},
@@ -67,7 +67,7 @@ const OFFERS=[
   {tag:'Services IA',title:'Je mets l\'IA en place chez toi',text:'Prospection, SAV, gestion, suivi.',price:'Dès 900 € HT',sub:' · réserver un appel',href:CONFIG.ia}
 ];
 document.getElementById('offers').innerHTML=OFFERS.map(o=>`<a class="card" href="${o.href}"><span class="arrow">→</span><span class="tag">${o.tag}</span><h2>${o.title}</h2><p>${o.text}</p><div class="price">${o.price}<em>${o.sub}</em></div></a>`).join('');
-document.getElementById('gift').href=CONFIG.cadeau;
+const g=document.getElementById('gift');if(CONFIG.cadeau)g.href=CONFIG.cadeau;else g.remove();
 </script>
 </body>
 </html>
