@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Remz · @remcomzz</title>
+<meta name="description" content="Formation TikTok 0 à 10k, accompagnement contenu et IA pour ton business.">
+<meta name="theme-color" content="#141210">
+<style>
+:root{--bg:#141210;--card:#1e1b18;--line:#2e2a25;--txt:#f3ede4;--mut:#a59d92;--y:#f5c518}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 60% at 50% -10%,rgba(245,197,24,.10),transparent 60%)}
+main{position:relative;min-height:100svh;max-width:440px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;gap:12px}
+header img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--y)}
+header b{display:block;font-size:17px}
+header span{color:var(--mut);font-size:13px}
+.intro{font-size:14px;color:var(--mut)}
+.intro strong{color:var(--txt);font-weight:600}
+.offers{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:center}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px;position:relative;animation:float 6s ease-in-out infinite;box-shadow:0 10px 24px -14px rgba(0,0,0,.8);transition:border-color .2s}
+.card:nth-child(2){animation-delay:-2s}
+.card:nth-child(3){animation-delay:-4s}
+.card:active{border-color:var(--y)}
+@media (hover:hover){.card:hover{border-color:var(--y)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+.tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--y);font-weight:600}
+.card h2{font-size:16px;font-weight:700;margin:2px 0 1px;line-height:1.25;padding-right:28px}
+.card p{font-size:13px;line-height:1.35;color:var(--mut)}
+.price{margin-top:6px;font-size:13px;font-weight:600}
+.price em{font-style:normal;color:var(--mut);font-weight:400}
+.arrow{position:absolute;right:14px;top:11px;width:24px;height:24px;border-radius:50%;background:var(--y);color:#141210;display:grid;place-items:center;font-weight:700;font-size:14px}
+.gift{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);border:1px dashed #4a4339;border-radius:14px;padding:9px 14px;font-size:13.5px}
+.gift i{font-style:normal;font-size:18px}
+.gift u{text-decoration:none;color:var(--y);font-weight:600;margin-left:auto;white-space:nowrap}
+footer{text-align:center;font-size:11.5px;color:#6f685f}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="remz.jpg" alt="Remz" width="46" height="46">
+    <div><b>Remz à ton service 👊</b><span>@remcomzz · 68 k abonnés</span></div>
+  </header>
+  <p class="intro">J'aide les business à <strong>percer sur TikTok</strong> et à <strong>gagner du temps avec l'IA</strong>.</p>
+
+  <section class="offers" id="offers"></section>
+
+  <a class="gift" id="gift" href="#"><i>🎁</i><span>Plan d'action TikTok offert</span><u>Je le veux</u></a>
+  <footer>Remz Studio · <a href="https://www.tiktok.com/@remcomzz">TikTok</a></footer>
+</main>
+<script>
+/* Liens à brancher quand les pages existent */
+const CONFIG={
+  formation:'/formation',
+  audit:'/audit',
+  ia:'https://calendly.com/contact-remzstudio/30min?utm_source=tiktok&utm_medium=bio&utm_campaign=lien2027&utm_content=ia',
+  cadeau:'/cadeau'
+};
+const OFFERS=[
+  {tag:'Formation',title:'De 0 à 10k abonnés pour ton business',text:'La méthode complète en vidéo.',price:'249 € HT',sub:' · appel avec moi en option',href:CONFIG.formation},
+  {tag:'Audit IA',title:'Ce que l\'IA peut faire pour toi',text:'Ce que tu peux automatiser, combien ça coûte, combien tu gagnes.',price:'17 €',sub:'',href:CONFIG.audit},
+  {tag:'Services IA',title:'Je mets l\'IA en place chez toi',text:'Prospection, SAV, gestion, suivi.',price:'Dès 900 €',sub:' · réserver un appel',href:CONFIG.ia}
+];
+document.getElementById('offers').innerHTML=OFFERS.map(o=>`<a class="card" href="${o.href}"><span class="arrow">→</span><span class="tag">${o.tag}</span><h2>${o.title}</h2><p>${o.text}</p><div class="price">${o.price}<em>${o.sub}</em></div></a>`).join('');
+document.getElementById('gift').href=CONFIG.cadeau;
+</script>
+</body>
+</html>
