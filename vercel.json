@@ -1,3 +1,4 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [{ "source": "/nouveau", "destination": "/", "permanent": false }]
 }
