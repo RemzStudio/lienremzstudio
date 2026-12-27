@@ -267,9 +267,9 @@ $('#reel').innerHTML=TIKTOKS.map(([src,alt])=>`<a href="https://www.tiktok.com/@
 const AVIS=[
   {texte:'J\'ai posté une vidéo en appliquant tes conseils : mon taux de visionnage a doublé. Elle était sortie depuis 2h et marchait déjà plus que d\'habitude.',nom:'Julien · compte moto / MotoGP'},
   {texte:'Depuis mon analyse, je cible beaucoup mieux mon public et je montre enfin ma personnalité. Tes conseils fonctionnent super.',nom:'Mylène · créatrice lifestyle'},
-  {texte:'Rapide, pertinent et professionnel. L\'analyse va me servir à développer mon compte sans perdre de temps. Je recommande à 100 %.',nom:'Adrien · entrepreneur'}
+  {texte:'Très complète, jusqu\'au conseil sur la bio que j\'ai changée dans la foulée ! Je sais exactement quoi améliorer sur mes accroches et mes CTA.',nom:'Camille · créateur, niche auto'}
 ];
-const AVIS_VISIBLES=false; /* en attente : Elliot confirme que ce sont de vrais clients */
+const AVIS_VISIBLES=true; /* confirmés vrais par Elliot le 27/12 (Julien, Mylène, Camille) */
 if(AVIS_VISIBLES&&AVIS.length)$('#avis').innerHTML='<small class="rv">Ce qu\'ils disent de mon analyse de compte TikTok</small>'+AVIS.map(a=>`<blockquote class="rv"><span class="st">★★★★★</span>« ${a.texte} »<cite>${a.nom}</cite></blockquote>`).join('');
 $('#guide').innerHTML=[
   ['Tu veux des clients grâce à TikTok','La formation de 0 à 10k abonnés',CONFIG.formation,'#2436ff','#fff'],
