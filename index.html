@@ -269,7 +269,8 @@ const AVIS=[
   {texte:'Depuis mon analyse, je cible beaucoup mieux mon public et je montre enfin ma personnalité. Tes conseils fonctionnent super.',nom:'Mylène · créatrice lifestyle'},
   {texte:'Rapide, pertinent et professionnel. L\'analyse va me servir à développer mon compte sans perdre de temps. Je recommande à 100 %.',nom:'Adrien · entrepreneur'}
 ];
-if(AVIS.length)$('#avis').innerHTML='<small class="rv">Ce qu\'ils disent de mon analyse de compte TikTok</small>'+AVIS.map(a=>`<blockquote class="rv"><span class="st">★★★★★</span>« ${a.texte} »<cite>${a.nom}</cite></blockquote>`).join('');
+const AVIS_VISIBLES=false; /* en attente : Elliot confirme que ce sont de vrais clients */
+if(AVIS_VISIBLES&&AVIS.length)$('#avis').innerHTML='<small class="rv">Ce qu\'ils disent de mon analyse de compte TikTok</small>'+AVIS.map(a=>`<blockquote class="rv"><span class="st">★★★★★</span>« ${a.texte} »<cite>${a.nom}</cite></blockquote>`).join('');
 $('#guide').innerHTML=[
   ['Tu veux des clients grâce à TikTok','La formation de 0 à 10k abonnés',CONFIG.formation,'#2436ff','#fff'],
   ['Tu veux savoir ce que l\'IA peut faire chez toi','L\'audit IA, 17 €',CONFIG.audit,'#fff','#101010'],
